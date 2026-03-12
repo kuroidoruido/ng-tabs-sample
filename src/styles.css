@@ -1,1 +1,65 @@
-/* You can add global styles to this file, and also import other style files */
+section.tab-group {
+    --color--gray: #ccc;
+    --color--gray-dark: #999;
+
+    --border--color: var(--color--gray);
+    --border--width: 1px;
+    nav.tab-headers {
+        ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-bottom: var(--border--width) solid var(--border--color);
+        }
+        .tab-header {
+            border: var(--border--width) solid var(--border--color);
+            border-radius: 0.5rem 0.5rem 0 0;
+            border-bottom-color: white;
+            padding: 0;
+            margin-bottom: calc(-1 * var(--border--width));
+            
+            button {
+                padding: 0.5rem 1.5rem;
+                width: 100%;
+                height: 100%;
+                background: none;
+                border: none;
+                cursor: pointer;
+            }
+            
+            &:hover {
+                border-color: var(--color--gray-dark);
+            }
+
+            &:not(.active) {
+                background-color: var(--border--color);
+                border-bottom-color: var(--border--color);
+                button {
+                    color: black;
+                }
+            }
+        }
+    }
+    
+    .tab-content {
+        display: none;
+        border: var(--border--width) solid var(--border--color);
+        border-top: none;
+        border-radius: 0 0 0.5rem 0.5rem;
+        padding: 0.5rem 1rem;
+
+        & > :first-child {
+            margin-top: 0;
+            padding-top: 0;
+        }
+        & > :last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        &.active {
+            display: block;
+        }
+    }
+}
